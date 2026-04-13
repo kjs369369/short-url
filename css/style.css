@@ -47,8 +47,14 @@
 }
 
 html {
+  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(99, 102, 241, 0.3);
+  color: var(--text);
 }
 
 body {
@@ -306,6 +312,12 @@ main {
   background-color: rgba(239, 68, 68, 0.1);
 }
 
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-indigo);
+  outline-offset: 2px;
+}
+
 /* --- Result Card --- */
 .result-card {
   background-color: var(--card-bg);
@@ -525,6 +537,20 @@ main {
   flex-shrink: 0;
 }
 
+.history-info {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  flex: 1;
+  min-width: 0;
+}
+
+.history-arrow {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
 .history-actions {
   display: flex;
   gap: var(--gap-xs);
@@ -583,6 +609,23 @@ footer p {
 }
 
 /* --- Responsive --- */
+@media (max-width: 640px) {
+  header {
+    padding-top: 2rem;
+  }
+
+  header,
+  main,
+  footer {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .history-info {
+    flex-wrap: wrap;
+  }
+}
+
 @media (max-width: 480px) {
   header h1 {
     font-size: 1.75rem;
