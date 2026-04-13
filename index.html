@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Short URL Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <h1><span class="text-red">Short</span> <span class="text-green">URL</span> <span>Generator</span></h1>
+  <p class="subtitle">URL을 입력하면 짧은 주소와 QR코드를 생성합니다.</p>
+</header>
+
+<main>
+  <!-- Custom slug input -->
+  <div class="input-group">
+    <label for="customSlug">커스텀 주소 (선택)</label>
+    <input type="text" id="customSlug" placeholder="my-link 또는 나의링크 (비워두면 자동 5자 ID)">
+    <span class="helper-text">한글/영문/숫자/하이픈 2~30자</span>
+  </div>
+
+  <!-- URL input -->
+  <div class="input-group">
+    <label for="urlInput">단축할 URL</label>
+    <input type="url" id="urlInput" placeholder="https://example.com/very-long-url...">
+    <span id="urlError" class="error-text"></span>
+  </div>
+
+  <!-- Mode toggle + Generate button -->
+  <div class="action-row">
+    <div class="toggle-group">
+      <button class="toggle-btn active" data-mode="ko">한글</button>
+      <button class="toggle-btn" data-mode="en">영문</button>
+    </div>
+    <button id="generateBtn" class="btn-primary">단축하기</button>
+  </div>
+
+  <!-- Result card (hidden initially) -->
+  <div id="resultCard" class="result-card hidden">
+    <div class="result-url-row">
+      <span class="result-label">짧은 URL</span>
+      <span id="shortUrl" class="result-url"></span>
+    </div>
+    <div class="result-actions">
+      <button id="copyBtn" class="btn-secondary">📋 복사</button>
+      <button id="downloadQrBtn" class="btn-secondary">📥 QR 다운로드</button>
+    </div>
+
+    <div class="qr-section">
+      <canvas id="qrCanvas"></canvas>
+      <div class="qr-options">
+        <div class="option-row">
+          <label for="qrFgColor">전경색</label>
+          <input type="color" id="qrFgColor" value="#ffffff">
+        </div>
+        <div class="option-row">
+          <label for="qrBgColor">배경색</label>
+          <input type="color" id="qrBgColor" value="#000000">
+        </div>
+        <div class="option-row">
+          <label for="qrSize">크기</label>
+          <input type="range" id="qrSize" min="128" max="512" value="256">
+          <span id="qrSizeLabel">256px</span>
+        </div>
+        <div class="option-row">
+          <label for="qrLogo">로고</label>
+          <input type="file" id="qrLogo" accept="image/*">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History -->
+  <div class="history-section">
+    <div class="history-header">
+      <h2>최근 기록</h2>
+      <button id="clearAllBtn" class="btn-ghost">전체 삭제</button>
+    </div>
+    <ul id="historyList" class="history-list"></ul>
+    <p id="emptyHistory" class="empty-state">아직 생성된 URL이 없습니다.</p>
+  </div>
+</main>
+
+<footer>
+  <p>KAEA &amp; AICLab 김진수</p>
+  <p>연락처 : 010-8921-9536</p>
+  <p>이메일 : info@aiclab2020.com</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
