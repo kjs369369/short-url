@@ -1,5 +1,6 @@
 import { getAll, save, findByCode, remove, clearAll, generateId } from './storage.js';
 import { generateEnglishSlug, generateKoreanSlug, normalizeUrl, isValidUrl, validateCustomSlug } from './shortener.js';
+import { renderQR, downloadQR } from './qrcode-util.js';
 
 // --- 리다이렉트 체크 (즉시 실행) ---
 const hash = location.hash.slice(1);
@@ -28,6 +29,18 @@ function initApp() {
   const historyList = document.getElementById('historyList');
   const emptyHistory = document.getElementById('emptyHistory');
   const clearAllBtn = document.getElementById('clearAllBtn');
+
+  // --- QR코드 관련 DOM ---
+  const qrCanvas = document.getElementById('qrCanvas');
+  const qrFgColor = document.getElementById('qrFgColor');
+  const qrBgColor = document.getElementById('qrBgColor');
+  const qrSize = document.getElementById('qrSize');
+  const qrSizeLabel = document.getElementById('qrSizeLabel');
+  const qrLogoInput = document.getElementById('qrLogo');
+  const downloadQrBtn = document.getElementById('downloadQrBtn');
+
+  let currentQrUrl = '';
+  let currentLogo = null;
 
   // --- 모드 상태 ---
   let currentMode = 'ko';
@@ -96,6 +109,10 @@ function initApp() {
     const fullUrl = `${location.origin}${location.pathname}#${shortCode}`;
     shortUrlEl.textContent = fullUrl;
 
+    // QR코드 렌더링
+    currentQrUrl = fullUrl;
+    renderCurrentQR();
+
     // 히스토리 갱신 및 입력 초기화
     renderHistory();
     urlInput.value = '';
@@ -111,6 +128,35 @@ function initApp() {
         copyBtn.textContent = '📋 복사';
       }, 2000);
     });
+  });
+
+  // --- QR코드 렌더링 ---
+  function renderCurrentQR() {
+    if (!currentQrUrl) return;
+    renderQR(qrCanvas, currentQrUrl, {
+      size: parseInt(qrSize.value),
+      fgColor: qrFgColor.value,
+      bgColor: qrBgColor.value,
+      logo: currentLogo,
+    });
+  }
+
+  // --- QR코드 커스터마이징 이벤트 ---
+  qrFgColor.addEventListener('input', renderCurrentQR);
+  qrBgColor.addEventListener('input', renderCurrentQR);
+  qrSize.addEventListener('input', () => {
+    qrSizeLabel.textContent = qrSize.value + 'px';
+    renderCurrentQR();
+  });
+  qrLogoInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) { currentLogo = null; renderCurrentQR(); return; }
+    const img = new Image();
+    img.onload = () => { currentLogo = img; renderCurrentQR(); };
+    img.src = URL.createObjectURL(file);
+  });
+  downloadQrBtn.addEventListener('click', () => {
+    downloadQR(qrCanvas, 'qr-code.png');
   });
 
   // --- 히스토리 렌더링 ---
